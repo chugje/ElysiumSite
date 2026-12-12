@@ -283,7 +283,6 @@ export const ChapterWheel: React.FC<ChapterWheelProps> = ({
                       {meta ?? (
                         <>
                           <span style={{ color: ch.colorHex }}>{endingStars(ch, true)}</span>
-                          <span className="ml-2">{ch.productionStatus}</span>
                         </>
                       )}
                     </span>
@@ -414,7 +413,6 @@ export const ChapterWheel: React.FC<ChapterWheelProps> = ({
                         {meta ?? (
                           <>
                             <span style={{ color: ch.colorHex }}>{endingStars(ch, true)}</span>
-                            <span className="ml-2">{ch.productionStatus}</span>
                           </>
                         )}
                       </span>

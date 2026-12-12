@@ -331,9 +331,9 @@ export const ChroniclesView: React.FC<ChroniclesViewProps> = ({
             </button>
           </div>
 
-          {/* 한눈에 보는 사실: 무대 지역 · 결말 · 제작 상태 */}
+          {/* 한눈에 보는 사실: 무대 지역 · 결말 */}
           <dl
-            className="grid grid-cols-1 sm:grid-cols-3 single-rule bg-[var(--bg-abyss)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--rule-outer)] text-sm"
+            className="grid grid-cols-1 sm:grid-cols-2 single-rule bg-[var(--bg-abyss)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--rule-outer)] text-sm"
             style={{ fontFamily: 'var(--font-ui)' }}
           >
             <div className="p-3.5">
@@ -345,10 +345,6 @@ export const ChroniclesView: React.FC<ChroniclesViewProps> = ({
               <dd className="font-semibold text-[var(--text-starlight)]">
                 모두 {ch.endings.length}가지
               </dd>
-            </div>
-            <div className="p-3.5">
-              <dt className="text-xs text-[var(--text-dim)] mb-0.5">제작 상태</dt>
-              <dd className="font-semibold text-[var(--text-starlight)]">{ch.productionStatus}</dd>
             </div>
           </dl>
 
@@ -604,7 +600,6 @@ export const ChroniclesView: React.FC<ChroniclesViewProps> = ({
                   className="col-start-2 flex items-center gap-x-3 md:gap-x-4 gap-y-0 flex-wrap text-[13px] md:text-xs"
                   style={{ fontFamily: 'var(--font-ui)' }}
                 >
-                  <span className="text-[var(--text-dim)]">{ch.productionStatus}</span>
                   {isReached && (
                     <button
                       type="button"

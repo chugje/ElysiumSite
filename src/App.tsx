@@ -88,6 +88,12 @@ function parseValidChapterNum(val: string | null): number | null {
 const union = (a: number[], b: number[]) =>
   Array.from(new Set([...a, ...b])).sort((x, y) => x - y);
 
+/**
+ * 처음부터 누구나 펼쳐 볼 수 있는 장: 제작이 시작된 장(제1장·제2장)은 한 링크에서 모두 열어 둔다.
+ * 줄거리 · 의문 · 숨은 기록 · 인물의 이면 같은 핵심 설정만 그 장의 엔딩 코드로 연다.
+ */
+const ALWAYS_OPEN: number[] = INITIAL_CHAPTERS.filter((c) => c.productionStatus !== '준비 중').map((c) => c.num);
+
 function saveChapterState(focus: number, opened: number[]) {
   try {
     localStorage.setItem(FOCUS_STORAGE_KEY, String(focus));
@@ -122,22 +128,27 @@ function resolveInitialChaptersFromUrlAndStorage(): { focus: number; opened: num
   }
 
   const params = new URLSearchParams(window.location.search);
-  const fromParam = parseValidChapterNum(params.get('from'));
+  // 주소의 ?from=N, 또는 단독 HTML 판이 미리 정해 둔 입장 장 (미리보기처럼 주소를 바꿀 수 없는 곳에서도 쓰인다)
+  const presetEntry = (window as unknown as { ELYSIUM_ENTRY_CHAPTER?: number }).ELYSIUM_ENTRY_CHAPTER;
+  const fromParam =
+    parseValidChapterNum(params.get('from')) ?? parseValidChapterNum(presetEntry != null ? String(presetEntry) : null);
 
   if (fromParam !== null) {
-    const opened = union(savedOpened ?? [], [fromParam]);
+    const opened = union(union(savedOpened ?? [], ALWAYS_OPEN), [fromParam]);
     saveChapterState(fromParam, opened);
-    try {
-      // 입장 링크의 파라미터는 주소창에서 지운다
-      window.history.replaceState({}, '', window.location.pathname);
-    } catch {
-      // ignore
+    if (params.get('from')) {
+      try {
+        // 입장 링크의 파라미터는 주소창에서 지운다
+        window.history.replaceState({}, '', window.location.pathname);
+      } catch {
+        // ignore
+      }
     }
     return { focus: fromParam, opened };
   }
 
-  const opened = savedOpened ?? [1];
-  const focus = savedFocus !== null && opened.includes(savedFocus) ? savedFocus : opened[opened.length - 1];
+  const opened = union(savedOpened ?? [], ALWAYS_OPEN);
+  const focus = savedFocus !== null && opened.includes(savedFocus) ? savedFocus : opened[0];
   saveChapterState(focus, opened);
   return { focus, opened };
 }
@@ -392,7 +403,7 @@ export default function App() {
     setConfirmClearOpen(false);
     setChapters(INITIAL_CHAPTERS);
     setFocusChapter(1);
-    setOpenedChapters([1]);
+    setOpenedChapters(ALWAYS_OPEN);
     setSwitcherOpen(false);
     // 5) 푸터의 '기록 지우기'를 누르면 중심 장·펼친 장과 엔딩 기록을 모두 지운다.
     try {

@@ -67,14 +67,14 @@ const lexiconGroupOf = (category: string): string => {
 };
 
 // 퀘스트 위험 단계 눈금 색: 낮음(청록) → 보통 → 높음(금) → 극위험 → 측정 불가(진홍)
-/** 신화 부록: 생명 · 시간 · 공간의 신 (리보자임은 제2장, 엔트로피·코스모스는 종장에서 관측) */
+/** 신화 부록: 생명 · 시간 · 공간의 신. 원소 신 위의 계보는 교단조차 숨기는 금지된 영역이라 셋 모두 종장에서 드러난다 */
 const CREATION_GODS: { title: string; latin: string; name: string; badge: string; revealAt: number | 'end'; desc: string }[] = [
   {
     title: '생명의 신',
     latin: 'VITA',
     name: '리보자임',
     badge: '원소의 신들의 근원',
-    revealAt: 2,
+    revealAt: 'end',
     desc: '생명을 관장합니다. 불의 푸에고, 얼음의 크리오니크, 물의 메르, 번개의 레이, 빛의 포스, 다섯 원소의 신은 모두 리보자임의 직계입니다.',
   },
   {
@@ -849,7 +849,7 @@ export const WorldviewView: React.FC<WorldviewViewProps> = ({
           role: '원소의 신',
           desc:
             '화염, 얼음, 물, 번개, 빛의 신입니다. 원소 마법 다섯 계통이 이들의 권능이라는 것은 누구나 알며, 탑과 학파가 이들의 이름을 씁니다. 신들이 사라진 뒤에도 마법은 마르지 않았습니다.' +
-            (reachedChapter >= 2 ? ' 다섯 모두 생명의 신 리보자임의 직계입니다.' : ''),
+            (atEnd ? ' 다섯 모두 생명의 신 리보자임의 직계입니다.' : ''),
         },
         {
           key: 'peccaton',
@@ -1748,7 +1748,7 @@ export const WorldviewView: React.FC<WorldviewViewProps> = ({
                           마법은 불·얼음·물·번개·땅·빛·공허의 일곱 계통과 그 밖의 미분류 마법으로 나뉩니다. 원소 다섯 계통은
                           옛 신들의 권능이고, 땅과 공허는 출처가 밝혀지지 않았습니다. 신들이 사라진 뒤에도 마법은 마르지
                           않았습니다.
-                          {reachedChapter >= 2 && ' 그 원소의 신들은 모두 생명의 존재 리보자임의 직계입니다.'}
+                          {reachedChapter >= chapters.length && ' 그 원소의 신들은 모두 생명의 존재 리보자임의 직계입니다.'}
                         </p>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2" style={{ fontFamily: 'var(--font-ui)' }}>
                           {MAGIC_ELEMENTS.map((el) => (
@@ -1770,14 +1770,14 @@ export const WorldviewView: React.FC<WorldviewViewProps> = ({
                           ))}
                         </div>
                         <p className="text-[13px] text-[var(--text-dim)]" style={{ fontFamily: 'var(--font-ui)' }}>
-                          <strong className="text-[var(--text-starlight)]">미분류 마법</strong> — 일곱 계통 어디에도
-                          속하지 않는 {MAGIC_UNCLASSIFIED.join('·')} 등.
+                          <strong className="text-[var(--text-starlight)]">미분류 마법</strong> — 일곱 계통과 금기 마법 어디에도
+                          속하지 않는 {MAGIC_UNCLASSIFIED.join('·')}. 주술은 문신이나 저주처럼 대가와 조건을 거는 술입니다.
                         </p>
                         <div
                           className="p-3 double-rule-rubric bg-[var(--bg-abyss)] text-[13px]"
                           style={{ fontFamily: 'var(--font-ui)', color: 'var(--vermilion)' }}
                         >
-                          <strong>금기 마법 경고:</strong> 고대마법과 혈마법은 대륙 전역에서 엄격한 이단입니다. 사용하거나
+                          <strong>금기 마법 경고:</strong> 고대마법과 혈마법(사령술)은 대륙 전역에서 엄격한 이단입니다. 사용하거나
                           비호한 사실이 드러나면 멘다시움 교단의 추적과 심판 대상이 됩니다.
                         </div>
                       </>

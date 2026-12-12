@@ -215,7 +215,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 결말 {gotEndings}/{focusCh.endings.length}
               </span>
             </span>
-            <span className="text-[var(--text-dim)]">{focusCh.productionStatus}</span>
           </div>
         </article>
       </div>
