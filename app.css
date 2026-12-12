@@ -388,9 +388,6 @@
   .ml-0\.5 {
     margin-left: calc(var(--spacing) * 0.5);
   }
-  .ml-2 {
-    margin-left: calc(var(--spacing) * 2);
-  }
   .line-clamp-2 {
     overflow: hidden;
     display: -webkit-box;
@@ -1241,14 +1238,14 @@
     .sm\:max-w-\[440px\] {
       max-width: 440px;
     }
+    .sm\:max-w-\[460px\] {
+      max-width: 460px;
+    }
     .sm\:max-w-\[540px\] {
       max-width: 540px;
     }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .sm\:grid-cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .sm\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1347,6 +1344,9 @@
     }
     .sm\:text-\[14px\] {
       font-size: 14px;
+    }
+    .sm\:text-\[21px\] {
+      font-size: 21px;
     }
     .sm\:text-\[26px\] {
       font-size: 26px;
@@ -1506,6 +1506,9 @@
     .md\:text-xs {
       font-size: var(--text-xs);
       line-height: var(--tw-leading, var(--text-xs--line-height));
+    }
+    .md\:text-\[10px\] {
+      font-size: 10px;
     }
     .md\:text-\[13px\] {
       font-size: 13px;
@@ -3696,6 +3699,49 @@ html[data-vt='sub'] .atlas-plate {
   border-radius: 50%;
   background: var(--bg-sky);
   border: 1px solid var(--astro-gold);
+}
+.wheel-row[data-enterable='true'], .dial-row[data-enterable='true'] {
+  color: rgba(225, 232, 240, 0.66);
+}
+.wheel-row[data-enterable='true'] .wheel-meta, .dial-row[data-enterable='true'] .wheel-meta {
+  color: var(--silver-blue);
+}
+.entry-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule-outer);
+  background: rgba(7, 10, 28, 0.5);
+  max-width: 44rem;
+}
+.entry-note-text {
+  flex: 1 1 20rem;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+.entry-note-button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid;
+  background: rgba(7, 10, 28, 0.45);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (min-width: 768px) {
+  .entry-note-button {
+    min-height: 38px;
+    font-size: 13px;
+  }
+}
+.entry-note--row {
+  max-width: none;
 }
 @property --tw-space-y-reverse {
   syntax: "*";
